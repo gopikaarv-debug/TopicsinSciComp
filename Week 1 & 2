@@ -1,0 +1,31 @@
+import sympy as sp
+from sympy import symbols, Eq, Function, pprint, Matrix
+from sympy.solvers.ode.systems import dsolve_system
+# Compare the eigenvalue decomposition
+C_matrix =  Matrix([[1, 2],[-2, 1]])
+C_inverse = C_matrix.inv()
+eigenvalues_and_vectors = C_matrix.eigenvects()
+
+print("\n The matrix is ")
+pprint(C_matrix)
+print("\n Its inverse is ")
+pprint(C_inverse)
+print("\n Eigenvalues and eigenvectors are ")
+pprint(eigenvalues_and_vectors)
+
+#solve a linear system of ODE
+x= Function("x")
+y= Function("y")
+t= symbols ("t")
+my_equations = [Eq(x(t).diff(t),      x(t) + 2 * y(t)), 
+                Eq(y(t).diff(t), -2 * x(t) +     y(t))]
+
+solution = dsolve_system(my_equations)
+my_equations = [Eq(x(t).diff(t),      x(t) + 2 * y(t)), 
+                Eq(y(t).diff(t), -2 * x(t) +     y(t))]
+
+solution = dsolve_system(my_equations)
+# Nice way to output results
+print("\n General solution is")
+pprint(solution[0][0])
+pprint(solution[0][1])
